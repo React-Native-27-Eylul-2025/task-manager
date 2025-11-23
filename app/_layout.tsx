@@ -1,7 +1,7 @@
 import {
-    DarkTheme,
-    DefaultTheme,
-    ThemeProvider,
+  DarkTheme,
+  DefaultTheme,
+  ThemeProvider,
 } from "@react-navigation/native";
 import { Stack, useRouter } from "expo-router";
 import { useEffect } from "react";
@@ -9,14 +9,17 @@ import "react-native-reanimated";
 
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import { useColorScheme } from "@/hooks/use-color-scheme";
+import { Ionicons } from "@expo/vector-icons";
+import { TouchableOpacity } from "react-native";
 
 function RootLayoutNav() {
   const { isAuthenticated, isLoading } = useAuth();
   const router = useRouter();
+  const colorScheme = useColorScheme();
 
   useEffect(() => {
-    if(isLoading) {
-        return;
+    if (isLoading) {
+      return;
     }
 
     if (isAuthenticated) {
@@ -26,15 +29,33 @@ function RootLayoutNav() {
     }
   }, [isAuthenticated, isLoading]);
 
-  if(isLoading) {
-    
+  if (isLoading) {
     return null;
   }
 
   return (
     <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="sign-in" />
-      <Stack.Screen name="(tabs)" />
+      <Stack.Screen name="sign-in" options={{ animation: "fade" }} />
+      <Stack.Screen name="(tabs)" options={{ animation: "fade" }} />
+      <Stack.Screen
+        name="settings"
+        options={{
+          headerShown: true,
+          title: "Ayarlar",
+          presentation: "pageSheet",
+          headerLargeTitle: true,
+          headerSearchBarOptions: {
+            placeholder: "Ayarlarda ara",
+          },
+          headerRight: () => {
+            return (
+              <TouchableOpacity onPress={() => router.back()}>
+                <Ionicons name="close" size={28} color={colorScheme == "dark" ? "white" : "black"} />
+              </TouchableOpacity>
+            );
+          },
+        }}
+      />
     </Stack>
   );
 }

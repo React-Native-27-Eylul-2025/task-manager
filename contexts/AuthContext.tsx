@@ -1,3 +1,4 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import React, { createContext, useContext, useEffect, useState } from "react";
 
 export type User = {
@@ -21,23 +22,43 @@ const AuthContext = createContext<AuthContextType>({
   logOut: () => {},
 });
 
+const USER_STORAGE_KEY = "@user";
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const isAuthenticated = user !== null;
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
-    // İlk yüklemede loading'i false yap
-    // Eğer AsyncStorage'dan veri çekilecekse burada yapılır
-    setIsLoading(false);
-  }, []);
-
-  const login = (username: string, password: string) => {
-    setUser({ username, password });
+  const loadUser = async () => {
+    try {
+      const storedUser = await AsyncStorage.getItem(USER_STORAGE_KEY);
+      if (storedUser) {
+        setUser(JSON.parse(storedUser));
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
-  const logOut = () => {
+  useEffect(() => {
+    loadUser();
+  }, []);
+
+  const login = async (username: string, password: string) => {
+    try {
+      const newUser = { username: username, password: password };
+      await AsyncStorage.setItem(USER_STORAGE_KEY, JSON.stringify(newUser));
+      setUser(newUser);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const logOut = async () => {
     setUser(null);
+    await AsyncStorage.removeItem(USER_STORAGE_KEY);
   };
 
   return (
