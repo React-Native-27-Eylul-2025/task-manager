@@ -1,7 +1,12 @@
-import { Text } from "react-native";
+import { Card } from "@/components/card";
+import { useCounter } from "@/store/counterStore";
 
 export default function Explore(){
+    const counter = useCounter();
     return (
-        <Text>Explore</Text>
-    )
+      <>
+        <Card title="Kart Başlığı" />
+        <Card title="İkinci Kart" />
+      </>
+    );
 }

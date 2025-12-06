@@ -11,14 +11,8 @@ export default function AbcLayout() {
           headerSearchBarOptions: {
             placeholder: "Ara",
           },
-          headerShadowVisible: true,
-          headerTitleStyle: {
-            fontWeight: "600",
-          },
-          headerLargeTitleStyle: {
-            fontWeight: "200",
-          },
-          title: "ABC",
+          headerShadowVisible: false,
+          title: "Sayaç",
           headerRight: () => {
             return (
                 <Ionicons name="add" size={28} />

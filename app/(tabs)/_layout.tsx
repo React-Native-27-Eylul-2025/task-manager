@@ -27,9 +27,13 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: "Ana Sayfa",
+          title: "Yapılacaklar",
           tabBarIcon: ({ color, size, focused }) => (
-            <Ionicons color={color} size={size} name={focused ? "home" : "home-outline"} />
+            <Ionicons
+              color={color}
+              size={size}
+              name={focused ? "home" : "home-outline"}
+            />
           ),
         }}
       />
@@ -38,7 +42,11 @@ export default function TabLayout() {
         options={{
           title: "Keşfet",
           tabBarIcon: ({ color, size, focused }) => (
-            <Ionicons color={color} size={size} name={focused ? "search" : "search-outline"} />
+            <Ionicons
+              color={color}
+              size={size}
+              name={focused ? "search" : "search-outline"}
+            />
           ),
         }}
       />
@@ -47,11 +55,28 @@ export default function TabLayout() {
         options={{
           title: "Profil",
           tabBarIcon: ({ color, size, focused }) => (
-            <Ionicons color={color} size={size} name={focused ? "person" : "person-outline"} />
+            <Ionicons
+              color={color}
+              size={size}
+              name={focused ? "person" : "person-outline"}
+            />
           ),
         }}
       />
-      <Tabs.Screen name="abc" options={{ headerShown: false }} />
+      <Tabs.Screen
+        name="abc"
+        options={{
+          headerShown: false,
+          title: "Sayaç",
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons
+              color={color}
+              size={size}
+              name={focused ? "calculator" : "calculator-outline"}
+            />
+          ),
+        }}
+      />
     </Tabs>
   );
 }

@@ -1,13 +1,21 @@
-import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
-import { ScrollView } from "react-native";
+import { useCounter } from "@/store/counterStore";
+import { Button, ScrollView, Text } from "react-native";
 
 export default function AbcPage() {
-    return (
-      <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{flex: 1, backgroundColor: "red"}}>
-        <ThemedView>
-          <ThemedText>Abc Ekranı</ThemedText>
-        </ThemedView>
-      </ScrollView>
-    );
+  const { count, increase } = useCounter();  
+
+  
+  return (
+    <ScrollView
+      contentInsetAdjustmentBehavior="automatic"
+      // contentContainerStyle={{ flex: 1 }}
+    >
+      <ThemedView style={{flex: 1}}>
+        <Text style={{fontSize: 48, textAlign: "center", }}>{count}</Text>
+
+        <Button title="Arttır" onPress={increase} />
+      </ThemedView>
+    </ScrollView>
+  );
 }
